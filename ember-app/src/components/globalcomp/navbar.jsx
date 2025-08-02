@@ -1,10 +1,9 @@
 import { Menu, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
 
   const handleToggle = () => {
     setIsOpen(!isOpen);
@@ -33,6 +32,9 @@ const Navbar = () => {
         <div>
           <NavLink to="/" className="logo-font hover:opacity-80">EMBER</NavLink>
         </div>
+        {/* <div>
+          <NavLink to="/" className="logo-font hover:opacity-80"><img src="animations/logo2.gif" className='w-36 ' alt="" /></NavLink>
+        </div> */}
 
         {/* Desktop Links */}
         <div className="hidden md:flex gap-6 items-center">

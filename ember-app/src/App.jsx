@@ -8,6 +8,8 @@ import Login from './Pages/Login/Page';
 import Signup from './Pages/signup/page';
 import PrivacyPolicy from './Pages/privacypolicy/page';
 import Help from './Pages/Help/page'
+import Dashboard from './Pages/Dashboard/page'
+import Chatting from './Pages/chatpage/page'
 
 const router = createBrowserRouter([
   {
@@ -33,7 +35,15 @@ const router = createBrowserRouter([
       {
         path: '/help',
         element: <Help />,
-      }
+      },
+      {
+        path: '/dashboard',
+        element: <Dashboard />,
+      },
+      {
+        path: '/Chat',
+        element: <Chatting />,
+      },
     ],
   },
 ]);
@@ -43,3 +53,6 @@ const App = () => {
 };
 
 export default App;
+
+
+

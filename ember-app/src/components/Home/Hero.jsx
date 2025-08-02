@@ -1,8 +1,23 @@
 import React, { useState } from 'react';
 import Typewriter from 'typewriter-effect';
+import { useNavigate } from 'react-router-dom';
 
 const Hero = () => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+
+  const handleSearch = () => {
+    if (query.trim()) {
+      navigate(`/chat?message=${encodeURIComponent(query.trim())}`);
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
+
 
   const prompts = [
     "I feel anxious all the time…",
@@ -19,13 +34,13 @@ const Hero = () => {
     "I feel alone even around people.",
   ];
 
-  const handleSearch = () => {
-    if (!query.trim()) {
-      alert("Please type what you're feeling or want to ask.");
-      return;
-    }
-    alert(`Searching for: ${query}`);
-  };
+  // const handleSearch = () => {
+  //   if (!query.trim()) {
+  //     alert("Please type what you're feeling or want to ask.");
+  //     return;
+  //   }
+  //   alert(`Searching for: ${query}`);
+  // };
 
   return (
     <div className="relative min-h-screen overflow-hidden flex justify-center items-center px-4">
@@ -83,52 +98,53 @@ const Hero = () => {
 
         {/* Responsive Search Bar */}
         <div className="mt-6 flex justify-center px-4 relative">
-          <div className="flex items-center w-full max-w-xl bg-[#ffdaba] border-4 border-[#0081A7] rounded-full overflow-hidden pl-2 pr-1 py-1 relative">
-            {/* Typewriter Placeholder */}
-            {!query && (
-              <div className="absolute left-4 sm:left-6 text-sm sm:text-base text-gray-500 pointer-events-none z-10">
-                <Typewriter
-                  options={{
-                    strings: prompts,
-                    autoStart: true,
-                    loop: true,
-                    delay: 60,
-                    deleteSpeed: 30,
-                    pauseFor: 1800,
-                  }}
-                />
-              </div>
-            )}
-
-            {/* Input Field */}
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="flex-grow bg-transparent outline-none text-gray-700 placeholder-transparent text-sm sm:text-base px-2 py-2 z-20"
+      <div className="flex items-center w-full max-w-xl bg-[#ffdaba] border-4 border-[#0081A7] rounded-full overflow-hidden pl-2 pr-1 py-1 relative">
+        {/* Typewriter Placeholder */}
+        {!query && (
+          <div className="absolute left-4 sm:left-6 text-sm sm:text-base text-gray-500 pointer-events-none z-10">
+            <Typewriter
+              options={{
+                strings: prompts,
+                autoStart: true,
+                loop: true,
+                delay: 60,
+                deleteSpeed: 30,
+                pauseFor: 1800,
+              }}
             />
-
-            {/* Desktop Button */}
-            <button
-              onClick={handleSearch}
-              className="hidden md:block bg-[#0081A7] text-white text-sm px-6 h-10 rounded-full hover:bg-[#006b8c] transition-all"
-            >
-              Search
-            </button>
-
-            {/* Mobile Button */}
-            <button
-              onClick={handleSearch}
-              className="md:hidden bg-[#0081A7] text-white w-10 h-10 rounded-full flex justify-center items-center hover:bg-[#006b8c] transition-all"
-            >
-              <img
-                src="images/search.png"
-                alt="Search"
-                className="w-5 h-5 object-contain"
-              />
-            </button>
           </div>
-        </div>
+        )}
+
+        {/* Input Field */}
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyDown}
+          className="flex-grow bg-transparent outline-none text-gray-700 placeholder-transparent text-sm sm:text-base px-2 py-2 z-20"
+        />
+
+        {/* Desktop Button */}
+        <button
+          onClick={handleSearch}
+          className="hidden md:block bg-[#0081A7] text-white text-sm px-6 h-10 rounded-full hover:bg-[#006b8c] transition-all"
+        >
+          Search
+        </button>
+
+        {/* Mobile Button */}
+        <button
+          onClick={handleSearch}
+          className="md:hidden bg-[#0081A7] text-white w-10 h-10 rounded-full flex justify-center items-center hover:bg-[#006b8c] transition-all"
+        >
+          <img
+            src="images/search.png"
+            alt="Search"
+            className="w-5 h-5 object-contain"
+          />
+        </button>
+      </div>
+    </div>
       </div>
     </div>
   );
