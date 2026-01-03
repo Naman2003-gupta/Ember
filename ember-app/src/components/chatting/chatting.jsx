@@ -178,7 +178,7 @@ export default function Chatting() {
   };
 
   const prompts = ["Talk to your assistant...", "How can I help you?", "Ask anything..."];
-
+4
   useEffect(() => {
     if (chatContainerRef.current) {
       chatContainerRef.current.scrollTo({
